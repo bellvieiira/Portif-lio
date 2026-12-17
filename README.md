@@ -1,4 +1,4 @@
-ortfólio | Isabelle Vieira
+Portfólio | Isabelle Vieira
 
 Meu portfólio profissional, onde reúno quem eu sou, minhas habilidades e os projetos que desenvolvi durante o Programa Trilhas e o curso técnico em Desenvolvimento de Sistemas no IEMA.
 
