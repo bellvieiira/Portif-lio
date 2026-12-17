@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Isabelle Vieira, desenvolvedora front-end em formação no Programa Trilhas e estudante de Desenvolvimento de Sistemas no IEMA.">
+  <title>Isabelle Vieira | Portfólio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #2a0a14;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: white;
+      background-image:
+        radial-gradient(ellipse 45% 40% at 90% 10%, rgba(123, 30, 58, 0.65) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 75% 30%, rgba(181, 72, 106, 0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 5% 95%, rgba(123, 30, 58, 0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 35% at 0% 60%, rgba(232, 196, 208, 0.7) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 55% 50%, rgba(232, 196, 208, 0.5) 0%, transparent 70%);
+      background-attachment: fixed;
+    }
+
+    a:focus-visible { outline: 3px solid #7b1e3a; outline-offset: 3px; }
+
+    .perfil {
+      width: 100%;
+      max-width: 495px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .escondido { display: none; }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #5a0f26;
+      margin-bottom: 14px;
+    }
+
+    .nome { font-size: 24px; font-weight: 700; margin-bottom: 14px; }
+    .cargo { font-size: 16px; margin-bottom: 48px; }
+
+    .links { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+
+    .botao {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #2a0a14;
+      text-decoration: none;
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid #7b1e3a;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    .botao:hover { background-color: #7b1e3a; color: white; }
+
+    .redes { margin-top: 48px; display: flex; gap: 32px; }
+    .redes a { color: #5a0f26; font-size: 26px; transition: 0.3s; }
+    .redes a:hover { color: #b5486a; }
+
+    #sobre { max-width: 720px; }
+    #sobre .cargo { margin-bottom: 24px; }
+    .texto { font-size: 16px; line-height: 1.6; }
+    #sobre .redes { margin-top: 32px; }
+
+    .subtitulo { font-size: 18px; font-weight: 700; margin: 32px 0 16px; }
+
+    .habilidades {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .habilidades li {
+      list-style: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 14px;
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid #7b1e3a;
+      border-radius: 999px;
+    }
+
+    .voltar { max-width: 495px; margin-top: 40px; }
+
+    #projetos { max-width: 832px; }
+    #projetos .cargo { margin-bottom: 32px; }
+    #projetos .redes { margin-top: 32px; }
+
+    .cards { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      text-align: left;
+      background-color: rgba(255, 255, 255, 0.45);
+      border: 1px solid #7b1e3a;
+      border-radius: 8px;
+    }
+    .card img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 4px; }
+    .card h3 { font-size: 16px; font-weight: 700; }
+    .descricao { font-size: 14px; line-height: 1.5; }
+    .tecnologias { font-size: 12px; font-weight: 500; color: #7b1e3a; }
+    .card-links { display: flex; gap: 16px; margin-top: auto; }
+    .card-links a { font-size: 14px; font-weight: 500; color: #2a0a14; }
+    .card-links a:hover { color: #b5486a; }
+
+    @media (max-width: 640px) {
+      .cards { grid-template-columns: 1fr; }
+      .perfil { padding: 16px; }
+      .cargo { margin-bottom: 32px; }
+      .redes { margin-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="perfil" id="inicio">
+    <img class="avatar" src="isabelle.jpeg" alt="Foto de Isabelle Vieira">
+    <h1 class="nome">Isabelle Vieira</h1>
+    <p class="cargo">Desenvolvedora Front-end no Programa Trilhas</p>
+
+    <div class="links">
+      <a class="botao" href="#sobre">Sobre mim</a>
+      <a class="botao" href="#projetos">Veja meus projetos</a>
+      <a class="botao" href="https://drive.google.com/drive/folders/1qddL5670cj9cNiXSPwkUB_hsBrt_vmd2?usp=drive_link" target="_blank" rel="noopener noreferrer">Acesse os meus certificados</a>
+    </div>
+
+    <div class="redes">
+      <a href="https://github.com/bellvieiira" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/isabelle-vieira-a09254419" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+  </main>
+
+  <main class="perfil escondido" id="sobre">
+    <img class="avatar" src="isabelle.jpeg" alt="Foto de Isabelle Vieira">
+    <h1 class="nome">Isabelle Vieira</h1>
+    <p class="cargo">Desenvolvedora Front-end no Programa Trilhas</p>
+
+    <p class="texto">
+      Me chamo Isabelle Vieira da Silva e sou estudante do IEMA, onde faço o curso técnico em Desenvolvimento de Sistemas. Durante minha trajetória acadêmica, venho participando ativamente de diversos projetos práticos, utilizando principalmente a ferramenta Construct para a criação e lógica de jogos digitais. Além disso, adquiri experiência com as linguagens Java e Node.js em aulas e rotinas práticas no laboratório de informática.
+      <br><br>
+      Sou entusiasta do programa Trilhas e de toda a área da tecnologia, mas meu principal objetivo futuro é cursar Direito, unindo minha base prática em TI ao universo jurídico. Tenho grande interesse no Direito Tecnológico, com foco em temas como a LGPD (Lei Geral de Proteção de Dados) e a governança de dados no ambiente digital.
+    </p>
+
+    <h2 class="subtitulo">Habilidades</h2>
+    <ul class="habilidades">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Git e GitHub</li>
+      <li>Java</li>
+      <li>Node.js</li>
+      <li>Construct</li>
+    </ul>
+
+    <div class="redes">
+      <a href="https://github.com/bellvieiira" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/isabelle-vieira-a09254419" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+
+    <a class="botao voltar" href="#inicio">Voltar</a>
+  </main>
+
+  <main class="perfil escondido" id="projetos">
+    <img class="avatar" src="isabelle.jpeg" alt="Foto de Isabelle Vieira">
+    <h1 class="nome">Isabelle Vieira</h1>
+    <p class="cargo">Desenvolvedora Front-end no Programa Trilhas</p>
+
+    <div class="cards">
+
+      <article class="card">
+        <img src="projeto1.jpeg" alt="Captura de tela do Sistema de Gamers rodando no terminal">
+        <h3>Sistema de Gamers</h3>
+        <p class="descricao">Aplicação de terminal para gerenciar uma equipe: cadastra, busca e remove jogadores, atualiza pontuações e calcula a média do time.</p>
+        <p class="tecnologias">JavaScript · Node.js</p>
+        <div class="card-links">
+          <a href="https://github.com/bellvieiira/Modulo-02" target="_blank" rel="noopener noreferrer">Ver código →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="projeto2.png" alt="Captura de tela do jogo educacional sobre o Tambor de Mina">
+        <h3>Jogo educacional sobre o Tambor de Mina</h3>
+        <p class="descricao">Jogo de plataforma em pixel art, com quatro fases, que apresenta ao público jovem o Tambor de Mina e a encantaria maranhense. Projeto de pesquisa do IEMA, em desenvolvimento.</p>
+        <p class="tecnologias">Construct 3 · Pixel art</p>
+        <div class="card-links">
+          <a href="https://drive.google.com/file/d/1U2I4PCwTgtyH8fiepIjar8v_JG_9RNNE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ver projeto →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="projeto3.png" alt="Captura de tela do jogo Filhos da Lua: A Ilha dos Lençóis">
+        <h3>Filhos da Lua: A Ilha dos Lençóis</h3>
+        <p class="descricao">Jogo de exploração com visão de cima, em que a Luna coleta gravetos e um remo pela vila da Ilha dos Lençóis e aprende a respeitar a natureza e a tradição local.</p>
+        <p class="tecnologias">Jogo top-down · Cultura maranhense</p>
+        <div class="card-links">
+          <a href="https://youtu.be/eQXYnzmvpws?feature=shared" target="_blank" rel="noopener noreferrer">Ver vídeo →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="projeto4.png" alt="Captura de tela do formulário de cadastro ÉLYS">
+        <h3>ÉLYS | Formulário de cadastro</h3>
+        <p class="descricao">Página de cadastro com máscaras para CPF e celular, validação do CPF e animação de pétalas de sakura que reage ao mouse e ao clique.</p>
+        <p class="tecnologias">HTML · CSS · JavaScript</p>
+        <div class="card-links">
+          <a href="https://github.com/bellvieiira" target="_blank" rel="noopener noreferrer">Ver código →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="redes">
+      <a href="https://github.com/bellvieiira" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/isabelle-vieira-a09254419" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+
+    <a class="botao voltar" href="#inicio">Voltar</a>
+  </main>
+
+  <script>
+    var paginas = ['inicio', 'sobre', 'projetos'];
+
+    function mostrar(pagina) {
+      if (paginas.indexOf(pagina) === -1) pagina = 'inicio';
+      paginas.forEach(function (p) {
+        document.getElementById(p).classList.add('escondido');
+      });
+      document.getElementById(pagina).classList.remove('escondido');
+      window.scrollTo(0, 0);
+    }
+
+    // Navega pelo endereço (#sobre, #projetos) e o botão "voltar" do navegador funciona
+    window.addEventListener('hashchange', function () {
+      mostrar(location.hash.slice(1));
+    });
+    mostrar(location.hash.slice(1));
+  </script>
+
+</body>
+</html>
